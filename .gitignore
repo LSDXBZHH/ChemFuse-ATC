@@ -9,6 +9,10 @@ build/
 dist/
 
 data/*.csv
+!data/ATC_SMILES.csv
+!data/drug_data_5fold_similarity_split_ATC_SMILES.csv
+!data/our_data_unique.csv
+!data/our_data_final_atc_code_canonical_label_5fold.csv
 features/**
 !features/README.md
 checkpoints/**/*.pth
