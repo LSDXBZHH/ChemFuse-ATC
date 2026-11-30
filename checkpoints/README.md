@@ -1,6 +1,8 @@
 # Checkpoints
 
-The local test package includes:
+Model checkpoints are not tracked in this GitHub repository. When using the
+complete local package or files downloaded from a release, the expected layout
+is:
 
 ```text
 checkpoints/ATC_SMILES_full_4modality/

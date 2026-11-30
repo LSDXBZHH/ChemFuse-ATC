@@ -1,10 +1,12 @@
 # ChemFuse-ATC minimal runnable package
 
-This folder is a self-contained local test package for ChemFuse-ATC. It
-contains the model code, input data, cached features, pretrained encoders and a
-trained four-modality ATC-SMILES checkpoint.
+This repository contains the ChemFuse-ATC code, configuration files and
+documentation. The complete local test package additionally contains input
+data, cached features, pretrained encoders and a trained four-modality
+ATC-SMILES checkpoint. Large assets are distributed separately and are not
+tracked by Git.
 
-## Included assets
+## Expected local assets
 
 - `data/ATC_SMILES.csv`: ATC-SMILES L1 benchmark
 - `data/drug_data_5fold_similarity_split_ATC_SMILES.csv`: random,

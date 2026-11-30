@@ -1,9 +1,10 @@
 # ChemFuse-ATC 最小可运行版本
 
-该目录包含完整可运行的 ChemFuse-ATC 代码、实验数据、缓存特征、预训练编码器
-和一个已经训练好的四模态 ATC-SMILES checkpoint。
+该仓库包含 ChemFuse-ATC 的代码、配置文件和使用说明。完整的本地测试包另外包含
+实验数据、缓存特征、预训练编码器和一个已经训练好的四模态 ATC-SMILES
+checkpoint；大文件不纳入 Git 跟踪，需要单独下载。
 
-## 已包含的资产
+## 本地运行所需资产
 
 - `data/ATC_SMILES.csv`
 - `data/drug_data_5fold_similarity_split_ATC_SMILES.csv`
