@@ -17,7 +17,7 @@ checkpoints/**/*.ckpt
 checkpoints/**/*.tar
 checkpoints/**/*.bin
 checkpoints/**/*.safetensors
-checkpoints/ATC_SMILES_full_4modality/
+checkpoints/**
 pretrained/**/*.pth
 pretrained/**/*.pt
 pretrained/**/*.ckpt
