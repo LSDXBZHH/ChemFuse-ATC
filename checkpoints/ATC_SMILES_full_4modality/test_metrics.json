@@ -1,0 +1,57 @@
+{
+  "train_csv": "D:\\private\\zzy\\atc-code\\data\\ATC_SMILES.csv",
+  "test_csv": "D:\\private\\zzy\\atc-code\\results\\ATC_CachedGNNFusion_ResCNN_full_ATC_SMILES_to_independent_test_fp_knn\\prepared\\strict_independent_test.csv",
+  "test_feature_dir": "D:\\private\\zzy\\atc-code\\results\\ATC_CachedGNNFusion_ResCNN_full_ATC_SMILES_to_independent_test_fp_knn\\prepared\\strict_independent_features",
+  "modalities": [
+    "image",
+    "molformer",
+    "morgan",
+    "gnn"
+  ],
+  "levels": [
+    "l1"
+  ],
+  "num_test_samples": 1742,
+  "thresholds": {
+    "l1": 0.8166666666666668
+  },
+  "metrics": {
+    "l1": {
+      "subset_accuracy": 0.6636050516647531,
+      "hamming_loss": 0.048507462686567165,
+      "micro_f1": 0.7310752443737213,
+      "macro_f1": 0.7133498368604847,
+      "weighted_f1": 0.7252655726634673,
+      "sample_f1": 0.7292871307796681,
+      "micro_precision": 0.7295825771324864,
+      "macro_precision": 0.7262740165429101,
+      "micro_recall": 0.7325740318906606,
+      "macro_recall": 0.7186853209341705,
+      "jaccard_micro": 0.5761375850949481,
+      "jaccard_samples": 0.7127398720682303,
+      "micro_roc_auc": 0.9056867035276673,
+      "macro_roc_auc_valid": 0.9032670155385087,
+      "macro_roc_auc_valid_classes": 14.0,
+      "micro_average_precision": 0.7478868725963526,
+      "macro_average_precision": 0.7288479034296653,
+      "top1_hit_rate": 0.7474167623421355,
+      "top3_hit_rate": 0.8679678530424799,
+      "top5_hit_rate": 0.9150401836969001,
+      "mean_true_label_count": 1.2600459242250288,
+      "mean_pred_label_count": 1.2652123995407578,
+      "aiming": 0.7287463780001093,
+      "coverage": 0.7463164944508229,
+      "accuracy": 0.7127398720682303,
+      "absolute_true": 0.6636050516647531,
+      "absolute_false": 0.048507462686567165,
+      "threshold": 0.8166666666666668
+    }
+  },
+  "summary": {
+    "mean_sample_f1": 0.7292871307796681,
+    "mean_micro_f1": 0.7310752443737213,
+    "mean_macro_f1": 0.7133498368604847,
+    "mean_jaccard_samples": 0.7127398720682303
+  },
+  "checkpoint": "D:\\private\\zzy\\atc-code\\results\\ATC_CachedGNNFusion_ResCNN_full_ATC_SMILES_to_independent_test_fp_knn\\models\\image__molformer__morgan__gnn\\full_model.pth"
+}

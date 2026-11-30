@@ -1,0 +1,15 @@
+csv: data/ATC_SMILES.csv
+outdir: features/ATC_SMILES_all
+modalities: image,molformer,morgan
+batch_size: 32
+seed: 42
+device: auto
+gpu: "0"
+max_samples: 0
+image_pretrained: pretrained/ImageMol/ImageMol.pth.tar
+image_model_hint: ResNet18
+image_size: 224
+molformer_pretrained_dir: pretrained/MolFormer_XL_both_10pct
+max_length: 202
+morgan_radius: 2
+morgan_bits: 2048
