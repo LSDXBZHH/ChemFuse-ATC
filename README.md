@@ -71,6 +71,63 @@ conda run -n chemfuse-atc python scripts\predict.py `
 The output includes overall metrics, per-class metrics and molecule-level
 probabilities.
 
+## Predict one SMILES string
+
+The single-molecule script validates and canonicalizes the input with RDKit,
+extracts the required ImageMol, MolFormer and Morgan features, and runs
+ChemFuse-ATC inference. The checkpoint and the two pretrained encoders described
+above must be available before running the example:
+
+```powershell
+conda run -n chemfuse-atc python scripts\predict_single_smiles.py `
+  --smiles "CC(=O)OC1=CC=CC=C1C(=O)O" `
+  --checkpoint checkpoints\ATC_SMILES_full_4modality\full_model.pth `
+  --outdir outputs\single_smiles_aspirin
+```
+
+The command writes canonicalized input, extracted features and ranked ATC
+predictions to the output directory. The final summary is
+`outputs/single_smiles_aspirin/single_smiles_prediction.json`.
+
+Example output from the demonstration run:
+
+```text
+[standardized SMILES] CC(=O)Oc1ccccc1C(=O)O
+[top predictions: l1]
+  B: 0.999924
+  A: 0.999726
+  N: 0.999486
+  V: 0.004571
+  S: 0.001494
+```
+
+These values are illustrative. Predictions may differ if different model
+weights or thresholds are used.
+
+RDKit standardization is performed as follows:
+
+```python
+from rdkit import Chem
+
+molecule = Chem.MolFromSmiles(input_smiles)
+if molecule is None:
+    raise ValueError("Invalid SMILES")
+
+standardized_smiles = Chem.MolToSmiles(
+    molecule,
+    canonical=True,
+    isomericSmiles=True,
+)
+```
+
+This step validates and sanitizes the molecule and produces a canonical SMILES
+while retaining stereochemistry. Salt removal is optional because it can change
+the chemical entity used for prediction. Add `--strip-salts` to retain the
+largest organic fragment using RDKit's `LargestFragmentChooser`.
+
+By default, the prediction threshold is read from `test_metrics.json` next to
+the checkpoint. It can be overridden with `--threshold`.
+
 ## Extract features with pretrained encoders
 
 This command extracts ImageMol, MolFormer and Morgan features for two molecules

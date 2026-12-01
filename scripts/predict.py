@@ -39,6 +39,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--threshold", type=float, default=0.5)
     parser.add_argument("--thresholds-json", type=Path, default=None)
+    parser.add_argument(
+        "--allow-unlabeled",
+        action="store_true",
+        help="Run prediction on a CSV without label columns and skip evaluation metrics.",
+    )
     parser.add_argument("--device", default="auto")
     parser.add_argument("--gpu", default="0")
     return parse_args_with_config(parser)
@@ -130,20 +135,31 @@ def load_checkpoint_metadata(checkpoint_path: Path) -> tuple[dict, dict]:
     return checkpoint, metadata
 
 
-def load_test_table(csv_path: Path, levels: list[str], label_vocabs: dict) -> tuple[pd.DataFrame, dict]:
+def load_test_table(
+    csv_path: Path,
+    levels: list[str],
+    label_vocabs: dict,
+    allow_unlabeled: bool = False,
+) -> tuple[pd.DataFrame, dict]:
     frame = pd.read_csv(csv_path)
     if "fold" not in frame.columns:
         frame["fold"] = 0
     table = standardize_dataframe(frame).reset_index(drop=True)
     labels = {}
     for level in levels:
-        labels[level] = np.stack(
-            [
-                labels_for_row(row, level, label_vocabs[level])
-                for _, row in table.iterrows()
-            ],
-            axis=0,
-        ).astype(np.float32)
+        if allow_unlabeled:
+            labels[level] = np.zeros(
+                (len(table), len(label_vocabs[level])),
+                dtype=np.float32,
+            )
+        else:
+            labels[level] = np.stack(
+                [
+                    labels_for_row(row, level, label_vocabs[level])
+                    for _, row in table.iterrows()
+                ],
+                axis=0,
+            ).astype(np.float32)
     return table, labels
 
 
@@ -246,7 +262,12 @@ def main() -> None:
     levels = parse_levels(",".join(metadata["levels"]))
     label_vocabs = {level: list(metadata["label_vocabs"][level]) for level in levels}
 
-    table, labels = load_test_table(args.csv, levels, label_vocabs)
+    table, labels = load_test_table(
+        args.csv,
+        levels,
+        label_vocabs,
+        allow_unlabeled=args.allow_unlabeled,
+    )
     features, feature_dims = load_feature_arrays(args.feature_dir, table, modalities)
     expected_dims = {key: int(value) for key, value in metadata["vector_dims"].items()}
     if feature_dims != expected_dims:
@@ -282,21 +303,13 @@ def main() -> None:
         level_dir = args.outdir / level
         level_dir.mkdir(parents=True, exist_ok=True)
         threshold = thresholds[level]
-        level_metrics = multilabel_metrics(
-            arrays[level]["y_true"], arrays[level]["y_prob"], threshold
-        )
-        level_metrics["threshold"] = threshold
-        metrics[level] = level_metrics
         pd.DataFrame(
             [
                 {"class_index": index, "atc_code": code}
                 for index, code in enumerate(label_vocabs[level])
             ]
         ).to_csv(level_dir / "label_map.csv", index=False, encoding="utf-8-sig")
-        pd.DataFrame([level_metrics]).to_csv(
-            level_dir / f"metrics_{level}.csv", index=False, encoding="utf-8-sig"
-        )
-        y_pred = save_predictions(
+        save_predictions(
             table,
             arrays,
             predicted_indices,
@@ -305,13 +318,30 @@ def main() -> None:
             threshold,
             level_dir / f"predictions_{level}.csv",
         )
-        save_per_class_metrics(
-            arrays[level]["y_true"],
-            arrays[level]["y_prob"],
-            y_pred,
-            label_vocabs[level],
-            level_dir / f"per_class_metrics_{level}.csv",
-        )
+        if args.allow_unlabeled:
+            metrics[level] = {
+                "threshold": threshold,
+                "unlabeled": True,
+            }
+        else:
+            level_metrics = multilabel_metrics(
+                arrays[level]["y_true"], arrays[level]["y_prob"], threshold
+            )
+            level_metrics["threshold"] = threshold
+            metrics[level] = level_metrics
+            pd.DataFrame([level_metrics]).to_csv(
+                level_dir / f"metrics_{level}.csv",
+                index=False,
+                encoding="utf-8-sig",
+            )
+            y_pred = (arrays[level]["y_prob"] >= threshold).astype(int)
+            save_per_class_metrics(
+                arrays[level]["y_true"],
+                arrays[level]["y_prob"],
+                y_pred,
+                label_vocabs[level],
+                level_dir / f"per_class_metrics_{level}.csv",
+            )
         if gate_weights is not None and gate_weights.size:
             np.save(level_dir / f"gate_weights_{level}.npy", gate_weights)
 
@@ -323,6 +353,7 @@ def main() -> None:
             "modalities": modalities,
             "levels": levels,
             "num_samples": int(len(table)),
+            "unlabeled": bool(args.allow_unlabeled),
             "thresholds": thresholds,
             "metrics": metrics,
         },
