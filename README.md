@@ -55,6 +55,24 @@ Run from this directory:
 conda run -n chemfuse-atc python -m pip install -e .
 ```
 
+## Extract features for the full ATC-SMILES dataset
+
+This command extracts ImageMol, MolFormer and Morgan features for all 4,545
+ATC-SMILES molecules and writes them to `features/ATC_SMILES_all`:
+
+```powershell
+conda run -n chemfuse-atc python scripts\extract_features.py `
+  --csv data\ATC_SMILES.csv `
+  --outdir features\ATC_SMILES_all `
+  --modalities image,molformer,morgan `
+  --batch-size 32 `
+  --device auto `
+  --gpu 0
+```
+
+Molecular graphs are constructed online from SMILES and do not require a cached
+feature matrix.
+
 ## Run inference on ATC-SMILES
 
 ```powershell
@@ -123,22 +141,6 @@ standardized_smiles = Chem.MolToSmiles(
 
 This step validates and sanitizes the molecule and produces a canonical SMILES
 while retaining stereochemistry.
-
-## Extract features with pretrained encoders
-
-This command extracts ImageMol, MolFormer and Morgan features for two molecules
-and verifies that the configured pretrained weights can be loaded:
-
-```powershell
-conda run -n chemfuse-atc python scripts\extract_features.py `
-  --csv data\ATC_SMILES.csv `
-  --outdir outputs\smoke_features `
-  --modalities image,molformer,morgan `
-  --max-samples 2 `
-  --batch-size 1 `
-  --device auto `
-  --gpu 0
-```
 
 ## Run a one-fold smoke training
 
