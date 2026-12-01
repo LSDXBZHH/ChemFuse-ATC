@@ -1,8 +1,6 @@
 # ChemFuse-ATC
 
-This repository contains the ChemFuse-ATC source code, configuration files,
-example data and documentation. Cached features, pretrained encoder weights and
-trained checkpoints are distributed separately and are not tracked by Git.
+![Figure 1. Overview of the ATC prediction framework](assets/figure1.png)
 
 ## Data and model assets
 
