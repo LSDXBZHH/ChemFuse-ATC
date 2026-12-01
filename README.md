@@ -89,20 +89,21 @@ The command writes canonicalized input, extracted features and ranked ATC
 predictions to the output directory. The final summary is
 `outputs/single_smiles_aspirin/single_smiles_prediction.json`.
 
-Example output from the demonstration run:
+For a ChemFuse-ATC model package containing separate L1-L4 prediction heads,
+the example below shows aspirin at a uniform probability threshold of `0.50`.
+Labels with probability greater than or equal to `0.50` are reported:
 
 ```text
 [standardized SMILES] CC(=O)Oc1ccccc1C(=O)O
-[top predictions: l1]
-  B: 0.999924
-  A: 0.999726
-  N: 0.999486
-  V: 0.004571
-  S: 0.001494
+[L1] A (0.555967), B (0.998674), N (0.993829)
+[L2] A01 (0.562666), B01 (0.982766), N02 (0.997875)
+[L3] A01A (0.995093), B01A (0.998654), N02B (0.999896)
+[L4] A01AD (0.868986), B01AC (0.992576), N02BA (0.999000)
 ```
 
-These values are illustrative. Predictions may differ if different model
-weights or thresholds are used.
+These values are illustrative. The L1-L4 example uses four-modality
+ChemFuse-ATC models. Predictions may differ if different model weights or
+thresholds are used.
 
 RDKit standardization is performed as follows:
 
@@ -121,12 +122,7 @@ standardized_smiles = Chem.MolToSmiles(
 ```
 
 This step validates and sanitizes the molecule and produces a canonical SMILES
-while retaining stereochemistry. Salt removal is optional because it can change
-the chemical entity used for prediction. Add `--strip-salts` to retain the
-largest organic fragment using RDKit's `LargestFragmentChooser`.
-
-By default, the prediction threshold is read from `test_metrics.json` next to
-the checkpoint. It can be overridden with `--threshold`.
+while retaining stereochemistry.
 
 ## Extract features with pretrained encoders
 
