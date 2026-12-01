@@ -20,3 +20,10 @@ pretrained/
 These encoders are used when extracting or regenerating the ImageMol and
 MolFormer feature caches. When cached features are available, inference does
 not need to reload these encoder weights.
+
+## Download links
+
+- ImageMol: [official pretrained checkpoint](https://drive.google.com/file/d/1wQfby8JIhgo3DxPvFeHXPc14wS-b4KB5/view?usp=sharing)
+  from [HongxinXiang/ImageMol](https://github.com/HongxinXiang/ImageMol)
+- MolFormer: [IBM MoLFormer-XL-both-10pct](https://huggingface.co/ibm/MoLFormer-XL-both-10pct)
+  from [IBM/MoLFormer](https://github.com/IBM/molformer)

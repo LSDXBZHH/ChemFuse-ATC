@@ -18,6 +18,18 @@
 - `pretrained/MolFormer_XL_both_10pct/model.safetensors`
 - `checkpoints/ATC_SMILES_full_4modality/full_model.pth`
 
+### 预训练编码器权重
+
+| 模型 | 权重下载 | 上游代码 |
+|---|---|---|
+| ImageMol | [官方预训练权重](https://drive.google.com/file/d/1wQfby8JIhgo3DxPvFeHXPc14wS-b4KB5/view?usp=sharing) | [HongxinXiang/ImageMol](https://github.com/HongxinXiang/ImageMol) |
+| MolFormer | [IBM `MoLFormer-XL-both-10pct`](https://huggingface.co/ibm/MoLFormer-XL-both-10pct) | [IBM/MoLFormer](https://github.com/IBM/molformer) |
+
+将 ImageMol 权重保存为
+`pretrained/ImageMol/ImageMol.pth.tar`。MolFormer 的 `model.safetensors`
+及模型和 tokenizer 配置文件应放在
+`pretrained/MolFormer_XL_both_10pct/`。
+
 ## 安装
 
 在本目录下执行：

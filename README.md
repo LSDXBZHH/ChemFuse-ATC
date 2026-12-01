@@ -22,6 +22,18 @@ workflows:
 - `pretrained/MolFormer_XL_both_10pct/model.safetensors`
 - `checkpoints/ATC_SMILES_full_4modality/full_model.pth`
 
+### Pretrained encoder weights
+
+| Model | Weight download | Upstream code |
+|---|---|---|
+| ImageMol | [Official pretrained checkpoint](https://drive.google.com/file/d/1wQfby8JIhgo3DxPvFeHXPc14wS-b4KB5/view?usp=sharing) | [HongxinXiang/ImageMol](https://github.com/HongxinXiang/ImageMol) |
+| MolFormer | [IBM `MoLFormer-XL-both-10pct`](https://huggingface.co/ibm/MoLFormer-XL-both-10pct) | [IBM/MoLFormer](https://github.com/IBM/molformer) |
+
+Save the ImageMol checkpoint as
+`pretrained/ImageMol/ImageMol.pth.tar`. For MolFormer, place
+`model.safetensors` and the model/tokenizer configuration files under
+`pretrained/MolFormer_XL_both_10pct/`.
+
 The checkpoint uses all four molecular representations and performs L1
 prediction.
 
