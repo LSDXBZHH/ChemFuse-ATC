@@ -75,6 +75,8 @@ feature matrix.
 
 ## Train ChemFuse-ATC with five-fold cross-validation
 
+### ATC-SMILES, L1
+
 The provided configuration trains all four molecular representations on the
 full 4,545-molecule ATC-SMILES dataset and evaluates all five folds:
 
@@ -85,6 +87,31 @@ conda run -n chemfuse-atc python scripts\train_cv.py `
 
 Training outputs are written to `outputs/atc_smiles_l1_fivefold`, including
 `summary.csv`, fold-specific checkpoints, thresholds, metrics and predictions.
+
+### HATC-Drug, L1-L4
+
+First extract ImageMol, MolFormer and Morgan features for the complete
+HATC-Drug dataset:
+
+```powershell
+conda run -n chemfuse-atc python scripts\extract_features.py `
+  --csv data\our_data_final_atc_code_canonical_label_5fold.csv `
+  --outdir features\our_data `
+  --modalities image,molformer,morgan `
+  --batch-size 32 `
+  --device auto `
+  --gpu 0
+```
+
+Then train one shared ChemFuse-ATC model with separate L1-L4 prediction heads
+using all five folds:
+
+```powershell
+conda run -n chemfuse-atc python scripts\train_cv.py `
+  --config configs\hatc_drug_l1_l4.yaml
+```
+
+Training outputs are written to `outputs/hatc_drug_l1_l4_fivefold`.
 
 ## Run inference on ATC-SMILES
 
