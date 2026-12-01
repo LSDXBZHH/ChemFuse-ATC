@@ -73,6 +73,19 @@ conda run -n chemfuse-atc python scripts\extract_features.py `
 Molecular graphs are constructed online from SMILES and do not require a cached
 feature matrix.
 
+## Train ChemFuse-ATC with five-fold cross-validation
+
+The provided configuration trains all four molecular representations on the
+full 4,545-molecule ATC-SMILES dataset and evaluates all five folds:
+
+```powershell
+conda run -n chemfuse-atc python scripts\train_cv.py `
+  --config configs\atc_smiles_l1.yaml
+```
+
+Training outputs are written to `outputs/atc_smiles_l1_fivefold`, including
+`summary.csv`, fold-specific checkpoints, thresholds, metrics and predictions.
+
 ## Run inference on ATC-SMILES
 
 ```powershell
@@ -141,24 +154,6 @@ standardized_smiles = Chem.MolToSmiles(
 
 This step validates and sanitizes the molecule and produces a canonical SMILES
 while retaining stereochemistry.
-
-## Run a one-fold smoke training
-
-```powershell
-conda run -n chemfuse-atc python scripts\train_cv.py `
-  --csv data\ATC_SMILES.csv `
-  --feature-dir features\ATC_SMILES_all `
-  --outdir outputs\smoke_train `
-  --modalities image,molformer,morgan,gnn `
-  --levels l1 `
-  --folds 0 `
-  --epochs 1 `
-  --batch-size 128 `
-  --early-stop-patience 1 `
-  --threshold-grid-steps 5 `
-  --device auto `
-  --gpu 0
-```
 
 ## Reproducibility
 
