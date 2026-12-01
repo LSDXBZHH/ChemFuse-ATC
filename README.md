@@ -1,6 +1,6 @@
 # ChemFuse-ATC
 
-![Figure 1. Overview of the ATC prediction framework](assets/figure1.png)
+![Figure 1. Overview of the ATC prediction framework](assets/figure1_v2.png)
 
 ## Data and model assets
 
