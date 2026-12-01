@@ -1,10 +1,11 @@
 # ChemFuse-ATC 最小可运行版本
 
-该仓库包含 ChemFuse-ATC 的代码、配置文件和使用说明。完整的本地测试包另外包含
-实验数据、缓存特征、预训练编码器和一个已经训练好的四模态 ATC-SMILES
-checkpoint；大文件不纳入 Git 跟踪，需要单独下载。
+该仓库包含 ChemFuse-ATC 的源代码、配置文件、示例数据和使用说明。缓存特征、
+预训练编码器权重和训练好的 checkpoint 不纳入 Git 跟踪，需要单独下载。
 
-## 本地运行所需资产
+## 数据与模型资产
+
+仓库中包含 CSV 数据集。以下文件及目录用于训练、特征提取和推理：
 
 - `data/ATC_SMILES.csv`
 - `data/drug_data_5fold_similarity_split_ATC_SMILES.csv`
@@ -22,13 +23,13 @@ checkpoint；大文件不纳入 Git 跟踪，需要单独下载。
 在本目录下执行：
 
 ```powershell
-conda run -n pytorch python -m pip install -e .
+conda run -n chemfuse-atc python -m pip install -e .
 ```
 
 ## 使用已有 checkpoint 推理
 
 ```powershell
-conda run -n pytorch python scripts\predict.py `
+conda run -n chemfuse-atc python scripts\predict.py `
   --checkpoint checkpoints\ATC_SMILES_full_4modality\full_model.pth `
   --csv data\ATC_SMILES.csv `
   --feature-dir features\ATC_SMILES_all `
@@ -38,12 +39,12 @@ conda run -n pytorch python scripts\predict.py `
   --gpu 0
 ```
 
-## 测试包内预训练权重与特征提取
+## 使用预训练编码器提取特征
 
-以下命令用两条分子验证 ImageMol、MolFormer 和 Morgan 特征提取链路：
+以下命令使用两条分子验证 ImageMol、MolFormer 和 Morgan 特征提取流程：
 
 ```powershell
-conda run -n pytorch python scripts\extract_features.py `
+conda run -n chemfuse-atc python scripts\extract_features.py `
   --csv data\ATC_SMILES.csv `
   --outdir outputs\smoke_features `
   --modalities image,molformer,morgan `
@@ -56,7 +57,7 @@ conda run -n pytorch python scripts\extract_features.py `
 ## 单折训练测试
 
 ```powershell
-conda run -n pytorch python scripts\train_cv.py `
+conda run -n chemfuse-atc python scripts\train_cv.py `
   --csv data\ATC_SMILES.csv `
   --feature-dir features\ATC_SMILES_all `
   --outdir outputs\smoke_train `
@@ -70,7 +71,3 @@ conda run -n pytorch python scripts\train_cv.py `
   --device auto `
   --gpu 0
 ```
-
-本地测试包保留了大文件。上传 GitHub 前可以删除 `data/*.csv`、`features/`、
-`checkpoints/` 中的权重和 `pretrained/` 中的权重，再通过 GitHub Releases、
-Zenodo 或机构数据仓库提供。

@@ -1,12 +1,14 @@
-# ChemFuse-ATC minimal runnable package
+# ChemFuse-ATC
 
-This repository contains the ChemFuse-ATC code, configuration files and
-documentation. The complete local test package additionally contains input
-data, cached features, pretrained encoders and a trained four-modality
-ATC-SMILES checkpoint. Large assets are distributed separately and are not
-tracked by Git.
+This repository contains the ChemFuse-ATC source code, configuration files,
+example data and documentation. Cached features, pretrained encoder weights and
+trained checkpoints are distributed separately and are not tracked by Git.
 
-## Expected local assets
+## Data and model assets
+
+The CSV datasets are included in this repository. The following files and
+directories are expected for the training, feature-extraction and inference
+workflows:
 
 - `data/ATC_SMILES.csv`: ATC-SMILES L1 benchmark
 - `data/drug_data_5fold_similarity_split_ATC_SMILES.csv`: random,
@@ -26,21 +28,25 @@ prediction.
 ## Environment
 
 The tested environment is provided in `environment.yml` and
-`requirements.txt`. The existing `pytorch` conda environment contains the
-required packages.
+`requirements.txt`. To create the environment, run:
 
-## Install the local package
+```powershell
+conda env create -f environment.yml
+conda activate chemfuse-atc
+```
+
+## Install from source
 
 Run from this directory:
 
 ```powershell
-conda run -n pytorch python -m pip install -e .
+conda run -n chemfuse-atc python -m pip install -e .
 ```
 
 ## Run inference on ATC-SMILES
 
 ```powershell
-conda run -n pytorch python scripts\predict.py `
+conda run -n chemfuse-atc python scripts\predict.py `
   --checkpoint checkpoints\ATC_SMILES_full_4modality\full_model.pth `
   --csv data\ATC_SMILES.csv `
   --feature-dir features\ATC_SMILES_all `
@@ -53,13 +59,13 @@ conda run -n pytorch python scripts\predict.py `
 The output includes overall metrics, per-class metrics and molecule-level
 probabilities.
 
-## Test extraction from the bundled pretrained encoders
+## Extract features with pretrained encoders
 
 This command extracts ImageMol, MolFormer and Morgan features for two molecules
-and verifies that the local pretrained weights are usable:
+and verifies that the configured pretrained weights can be loaded:
 
 ```powershell
-conda run -n pytorch python scripts\extract_features.py `
+conda run -n chemfuse-atc python scripts\extract_features.py `
   --csv data\ATC_SMILES.csv `
   --outdir outputs\smoke_features `
   --modalities image,molformer,morgan `
@@ -72,7 +78,7 @@ conda run -n pytorch python scripts\extract_features.py `
 ## Run a one-fold smoke training
 
 ```powershell
-conda run -n pytorch python scripts\train_cv.py `
+conda run -n chemfuse-atc python scripts\train_cv.py `
   --csv data\ATC_SMILES.csv `
   --feature-dir features\ATC_SMILES_all `
   --outdir outputs\smoke_train `
@@ -95,6 +101,3 @@ conda run -n pytorch python scripts\train_cv.py `
 - MolFormer embedding: 768 dimensions
 - Fusion: gated
 - External inference threshold: fixed, not tuned on test labels
-
-Large data, features and weights are retained in this local test package. They
-can be removed before creating the public GitHub source repository.

@@ -1,6 +1,6 @@
 # Pretrained encoders
 
-The local test package includes:
+The expected pretrained encoder layout is:
 
 ```text
 pretrained/
@@ -18,5 +18,5 @@ pretrained/
 ```
 
 These encoders are used when extracting or regenerating the ImageMol and
-MolFormer feature caches. Inference with the included cached features does not
-need to reload these encoder weights.
+MolFormer feature caches. When cached features are available, inference does
+not need to reload these encoder weights.

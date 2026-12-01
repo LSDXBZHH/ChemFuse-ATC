@@ -1,6 +1,7 @@
 # Cached features
 
-The following cached feature directories are included:
+The following cached feature directories are expected when feature extraction
+is not performed locally:
 
 ```text
 features/
